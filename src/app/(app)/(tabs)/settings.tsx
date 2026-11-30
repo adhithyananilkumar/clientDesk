@@ -31,6 +31,8 @@ import {
   type WorkspacePatch,
 } from '@/features/workspace';
 import { can } from '@/features/workspace/permissions';
+import { TopBarActions } from '@/features/workspace/components/top-bar';
+import { WorkspaceSwitcher } from '@/features/workspace/components/workspace-switcher';
 import { useTheme } from '@/hooks/use-theme';
 import { toast } from '@/stores/toast-store';
 import type { TicketPriority, Workspace } from '@/types/models';
@@ -70,7 +72,7 @@ function MemberView() {
   const { workspace, role } = useWorkspace();
   const leave = useLeaveWorkspace();
   return (
-    <Page title="Workspace" subtitle={workspace?.name}>
+    <Page leading={<WorkspaceSwitcher />} title="Workspace" subtitle={workspace?.name} actions={<TopBarActions />}>
       <ThemedText themeColor="textSecondary" style={styles.regular}>
         Only owners and admins can change workspace settings.
       </ThemedText>
@@ -177,7 +179,7 @@ function Settings({ workspace }: { workspace: Workspace }) {
   const lockNote = owner ? undefined : 'Only the owner can change this';
 
   return (
-    <Page title="Workspace settings" subtitle={workspace.name}>
+    <Page leading={<WorkspaceSwitcher />} title="Workspace settings" subtitle={workspace.name} actions={<TopBarActions />}>
       {/* General */}
       <SectionHeader title="General" />
       <View style={styles.logoRow}>

@@ -11,6 +11,7 @@ import { File } from 'expo-file-system';
 
 import { UPLOAD } from '@/constants/tickets';
 import { useAuth } from '@/features/auth';
+import { trackEvent } from '@/services/monitoring';
 import { supabase } from '@/services/supabase';
 import { enqueue, flushOutbox, patchPendingTicket, pendingTicket } from '@/sync/outbox';
 import type {
@@ -97,7 +98,7 @@ function clean(text: string) {
 }
 
 /** "CD-00012", "#12", "12" → 12 */
-function parseTicketNumber(q: string) {
+export function parseTicketNumber(q: string) {
   const match = q.trim().match(/^#?(?:[a-z]{2,5}-)?0*(\d{1,9})$/i);
   return match ? Number(match[1]) : null;
 }
@@ -440,6 +441,7 @@ export function useCreateTicket(workspaceId: string | null) {
       return { ticket: data as unknown as Ticket, failures, queued: false };
     },
     onSuccess: (result) => {
+      trackEvent('ticket_created', { queued: result.queued, priority: result.ticket.priority });
       if (!result.queued) qc.invalidateQueries({ queryKey: ['ws', workspaceId] });
     },
   });

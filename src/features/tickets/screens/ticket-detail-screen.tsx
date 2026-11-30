@@ -44,7 +44,7 @@ import { AttachmentGrid, useAttachmentPicker } from '../components/attachments';
 import { Composer } from '../components/composer';
 import { ActivityItem, CommentItem } from '../components/discussion';
 import { CategorySheet, DueDateSheet, MemberSheet, PrioritySheet, StatusSheet } from '../components/pickers';
-import { CategoryTag, PriorityPill, StatusPill } from '../components/ticket-badges';
+import { PriorityPill, StatusPill } from '../components/ticket-badges';
 
 type SheetName = 'status' | 'priority' | 'assignee' | 'category' | 'due' | 'menu' | null;
 
@@ -294,7 +294,12 @@ function TicketDetail({
         </Prop>
         <Prop label="Category" onPress={manage ? () => setSheet('category') : undefined}>
           {ticket.category ? (
-            <CategoryTag name={ticket.category.name} color={ticket.category.color} />
+            <View style={styles.person}>
+              <View style={[styles.categoryDot, { backgroundColor: ticket.category.color }]} />
+              <ThemedText style={styles.propValue} numberOfLines={1}>
+                {ticket.category.name}
+              </ThemedText>
+            </View>
           ) : (
             <ThemedText style={styles.propValue} themeColor="textTertiary">
               None
@@ -456,6 +461,7 @@ const styles = StyleSheet.create({
   propRight: { flex: 1, alignItems: 'flex-start' },
   propValue: { fontSize: 15, fontWeight: '500' },
   person: { flexDirection: 'row', alignItems: 'center', gap: 8, maxWidth: '100%' },
+  categoryDot: { width: 8, height: 8, borderRadius: 4 },
   chevronSpace: { width: 14 },
   uploading: { marginBottom: Spacing.two },
   regular: { fontWeight: '400' },
